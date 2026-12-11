@@ -1,0 +1,9 @@
+distance = dist(x, 'euclidian')
+
+h = hclust(distance, 'ward.D2')
+
+plot (h)
+plot (h$height)
+
+c = cutree (h, k=2)
+plot (x,col = c)
