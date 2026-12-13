@@ -60,7 +60,7 @@ parcoursup_clean <- parcoursup_clean %>%
 manquantes <- parcoursup_clean %>%
   summarise(across(everything(), ~ sum(is.na(.))))
 
-print(manquantes)
+manquantes
 # On a 2 formations sur 2 691 dont le taux d'accès n'est pas renseigné (0,074 % de l'échantillon)
 
 # elles sont négligeables on va donc les supprimer par souci de simplicité
