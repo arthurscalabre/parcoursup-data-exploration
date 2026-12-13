@@ -1,64 +1,29 @@
 
-# ==========================================
-# PROJET DATA EXPLORATION - PARCOURSUP 2025
-# 01 - IMPORTATION ET EXPLORATION
-# ==========================================
+# Importation manuelle (environement R studio) puis nettoyage du dataset https://data.education.gouv.fr/explore/assets/fr-esr-parcoursup/
+# "Parcoursup 2025 - vœux de poursuite d'études et de réorientation dans l'enseignement supérieur et réponses des établissements"
 
-# 1. Chargement des packages
 library(tidyverse)
 
-# 2. Importation du fichier CSV --> Manuelle (import dataset)
+dim(parcoursup) #dimension du tableau de data
 
-# 3. Dimensions du jeu de données
-dim(parcoursup)
+head(parcoursup)  #on regarde à quoi il ressemble (montre les premieres ligne)
 
-# 4. Aperçu des premières observations
-head(parcoursup)
+#on cherche à comprendre comment marche le dataset
+names(parcoursup)  # donne tout les noms de variables (tete de colonne) pour qu'on puisse selectionner ce qui nous interesse
+glimpse(parcoursup)  #donne le type des variables
 
-# 5. Noms des variables
-names(parcoursup)
+#On vas essayer de filtrer le dataset pour le restreindre au formation d'Ile-de-France (sinon trop gros)
 
-# 6. Structure des variables
-glimpse(parcoursup)
+parcoursup_idf <- parcoursup %>%  
+  filter(Région.de.l.établissement == "Ile-de-France")  # "parcoursup_idf" à toute les variable du dataset mais garde uniquement les formations d'IDF
 
-# 7. Résumé statistique
-summary(parcoursup)
+nrow(parcoursup_idf)  #on verifie qu'on a encore assez de formation en comptant le nombre de ligne (oui il en reste 2691)
 
+head(parcoursup_idf)  #on affiche les premieres ligne pour voir si ça a bien fonctionné
+summary(parcoursup_idf)  # résumé statistique de notre dataset : min, max, moyenne, médiane ... pour chaque statistiques (y en a beaucoup trop)
 
-# ==========================================
-# 02 - FILTRAGE DE L'ILE-DE-FRANCE  (Attention pas d'accent circonflexe dans le fichier data)
-# ==========================================
-
-# Filtrer les formations franciliennes
-parcoursup_idf <- parcoursup %>%
-  filter(Région.de.l.établissement == "Ile-de-France")
-
-# Nombre de formations en Ile-de-France
-nrow(parcoursup_idf)
-
-# Vérifier les premières observations
-head(parcoursup_idf)
-
-# Répartition par type de formation
+# par curiosité on voulais voir comment etait regroupé les formations dans le dataset
 parcoursup_idf %>%
   count(Filière.de.formation.très.agrégée,
         sort = TRUE)
-
-# Répartition selon la sélectivité
-parcoursup_idf %>%
-  count(Sélectivité)
-
-
-# ==========================================
-# 03 - QUALITE DES DONNEES
-# ==========================================
-
-# Pourcentage de valeurs manquantes par variable
-parcoursup_idf %>%
-  summarise(
-    across(
-      everything(),
-      ~ sum(is.na(.))
-    )
-  )
-
+# résultat : BTS, Licence, CPGE, Ingé, BUT, Commerce, LAS, IFSI, EFTS, PASS, Autre
