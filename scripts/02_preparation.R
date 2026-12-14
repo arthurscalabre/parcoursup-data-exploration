@@ -55,7 +55,6 @@ parcoursup_clean <- parcoursup_clean %>%
     )
   )
 
-
 # On regarde si des valeurs manque (nb de valeurs manquantes par variable)
 manquantes <- parcoursup_clean %>%
   summarise(across(everything(), ~ sum(is.na(.))))
@@ -69,7 +68,6 @@ parcoursup_clean <- parcoursup_clean %>%
 
 # Statistiques descriptives des variables
 summary(parcoursup_clean)
-
 
 # On verifie que notre jeu de données finale à des dimension raisonables (2689 x 10 donc cv)
 dim(parcoursup_clean)

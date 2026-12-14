@@ -1,16 +1,10 @@
 # Analyse de nos 10 variables de façons individuelles
 library(tidyverse)
 
-# Calcul des principaux indicateurs statistiques pour les quantitatives (moyenne, quartiles, medianes, minimum et maximum)
-summary(select(parcoursup_clean, Taux_acces))
-summary(select(parcoursup_clean, Taux_boursiers))
-summary(select(parcoursup_clean, Taux_filles))
-summary(select(parcoursup_clean, Taux_bac_general))
-summary(select(parcoursup_clean, Taux_mention_bien))
-summary(select(parcoursup_clean, Taux_mention_tres_bien))
-summary(select(parcoursup_clean, Taux_meme_academie))
+# Calcul des principaux indicateurs statistiques pour toutes les variables (moyenne, quartiles, medianes, minimum et maximum)
+summary(parcoursup_clean)
 
-# grace aux "summary" on a trouvé différentes stats intéréssantes qu'on veut mettre en graphique : 
+# grace au "summary" on a trouvé différentes stats intéréssantes qu'on veut mettre en graphique : 
 
 # Histogrammes des variables (Taux_acces, Taux_boursiers, Taux_mention_tres_bien et Taux_bac_general)
 hist(parcoursup_clean$Taux_acces, main = "Taux d'accès", xlab = "%", ylab = "Nombre de formations")

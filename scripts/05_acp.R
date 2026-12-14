@@ -1,37 +1,12 @@
 
-# ============================================================
-# PROJET DATA EXPLORATION - PARCOURSUP 2025
-# Script 05 : Analyse en composantes principales (ACP)
-# ============================================================
-
-
-# ------------------------------------------------------------
-# 1. Chargement des packages
-# ------------------------------------------------------------
+# Analyse en composantes principales (ACP)
 
 library(tidyverse)
 library(FactoMineR)
 library(factoextra)
 
-
-# ------------------------------------------------------------
-# 2. Vérification des données
-# ------------------------------------------------------------
-
-if (!exists("parcoursup_clean")) {
-  stop("Le jeu de données parcoursup_clean n'est pas disponible.
-       Exécute d'abord le script 02_preparation.R.")
-}
-
-dim(parcoursup_clean)
-
-
-# ------------------------------------------------------------
-# 3. Sélection des variables quantitatives
-# ------------------------------------------------------------
-
-donnees_acp <- parcoursup_clean %>%
-  select(
+# On selectionne les variables quantis
+donnees_acp <- parcoursup_clean %>% select(
     Taux_acces,
     Taux_boursiers,
     Taux_filles,
@@ -41,36 +16,15 @@ donnees_acp <- parcoursup_clean %>%
     Taux_meme_academie
   )
 
-# Vérification des données
-glimpse(donnees_acp)
-
-summary(donnees_acp)
-
-# Vérification des valeurs manquantes
-colSums(is.na(donnees_acp))
-
-
-# ------------------------------------------------------------
-# 4. Réalisation de l'ACP
-# ------------------------------------------------------------
-
-# scale.unit = TRUE :
-# les variables sont centrées et réduites.
-# Elles contribuent ainsi sur une échelle comparable.
-
+# construction de l'ACP
 acp <- PCA(
   donnees_acp,
   scale.unit = TRUE,
   graph = FALSE
 )
 
-
-# ------------------------------------------------------------
-# 5. Valeurs propres et inertie expliquée
-# ------------------------------------------------------------
-
-# Affichage des valeurs propres
-print(acp$eig)
+# on ecrit les valeurs propres
+acp$eig
 
 # Graphique des pourcentages de variance expliquée
 graphique_eigenvalues <- fviz_eig(
@@ -87,12 +41,7 @@ graphique_eigenvalues <- fviz_eig(
 
 print(graphique_eigenvalues)
 
-
-# ------------------------------------------------------------
-# 6. Cercle des corrélations
-# ------------------------------------------------------------
-
-# Représentation des variables sur les deux premiers axes
+# Cercle des corrélations
 
 graphique_variables <- fviz_pca_var(
   acp,
@@ -108,13 +57,7 @@ graphique_variables <- fviz_pca_var(
 print(graphique_variables)
 
 
-# ------------------------------------------------------------
-# 7. Représentation des formations
-# ------------------------------------------------------------
-
-# Chaque point représente une formation.
-# Les couleurs correspondent aux types de formation.
-# Le type de formation n'intervient pas dans le calcul de l'ACP.
+# Nuage qui represente les formations
 
 graphique_individus <- fviz_pca_ind(
   acp,
@@ -130,15 +73,10 @@ graphique_individus <- fviz_pca_ind(
   ) +
   theme_minimal()
 
-print(graphique_individus)
+graphique_individus
 
-
-# ------------------------------------------------------------
-# 8. Contribution des variables aux axes
-# ------------------------------------------------------------
 
 # Contribution des variables à l'axe 1
-
 graphique_contribution_1 <- fviz_contrib(
   acp,
   choice = "var",
@@ -154,7 +92,6 @@ print(graphique_contribution_1)
 
 
 # Contribution des variables à l'axe 2
-
 graphique_contribution_2 <- fviz_contrib(
   acp,
   choice = "var",
@@ -168,28 +105,4 @@ graphique_contribution_2 <- fviz_contrib(
 
 print(graphique_contribution_2)
 
-
-# ------------------------------------------------------------
-# 9. Extraction des résultats
-# ------------------------------------------------------------
-
-# Coordonnées des variables
-coordonnees_variables <- acp$var$coord
-print(coordonnees_variables)
-
-# Contributions des variables
-contributions_variables <- acp$var$contrib
-print(contributions_variables)
-
-# Coordonnées des formations
-coordonnees_formations <- acp$ind$coord
-print(head(coordonnees_formations))
-
-# Résumé général de l'ACP
-summary(acp)
-
-
-# ------------------------------------------------------------
-# FIN DE L'ANALYSE ACP
-# ------------------------------------------------------------
 
