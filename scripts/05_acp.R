@@ -16,33 +16,25 @@ donnees_acp <- parcoursup_clean %>% select(
     Taux_meme_academie
   )
 
-# construction de l'ACP
+# construction de l'ACP (package factomineR qui fait tt : centrage-reduction, calcul des axes, valeurs propres et coordonnées)
 acp <- PCA(
   donnees_acp,
   scale.unit = TRUE,
+  ncp = 7,
   graph = FALSE
 )
 
-# on ecrit les valeurs propres
-acp$eig
+# on ecrit les valeurs propres pour savoir quelle axe on garde 
+round(acp$eig,1)
+# Le critere de Kaiser (lambda>1) nous donnes 3 axes mais le troisieme etant limite (1,02) on choisi de prendre les 2 premiers
+# Le 3eme n'apportait que 14% d'infos
 
-# Graphique des pourcentages de variance expliquée
-graphique_eigenvalues <- fviz_eig(
-  acp,
-  addlabels = TRUE,
-  ylim = c(0, 100)
-) +
-  labs(
-    title = "Variance expliquée par les composantes principales",
-    x = "Composantes principales",
-    y = "Pourcentage de variance expliquée"
-  ) +
-  theme_minimal()
-
-print(graphique_eigenvalues)
+#On regarde de quoi sont composé les axes
+round(acp$var$coord, 2)
+# Axe 1 (32,6 %) : niveau scolaire ↔ local et boursier
+# Axe 2 (17,1 %) : accessibilité de la formation
 
 # Cercle des corrélations
-
 graphique_variables <- fviz_pca_var(
   acp,
   col.var = "contrib",
@@ -50,31 +42,13 @@ graphique_variables <- fviz_pca_var(
   repel = TRUE
 ) +
   labs(
-    title = "Cercle des corrélations de l'ACP"
+    title = "Cercle des corrélations de l'ACP",
+    x = "Axe 1 (32,6 %) : niveau scolaire ↔ local et boursier",
+    y = "Axe 2 (17,1 %) : accessibilité de la formation"
   ) +
   theme_minimal()
-
-print(graphique_variables)
-
-
-# Nuage qui represente les formations
-
-graphique_individus <- fviz_pca_ind(
-  acp,
-  geom = "point",
-  habillage = parcoursup_clean$Type_formation,
-  alpha.ind = 0.3,
-  pointsize = 1.5,
-  addEllipses = FALSE
-) +
-  labs(
-    title = "Répartition des formations selon les deux premiers axes",
-    color = "Type de formation"
-  ) +
-  theme_minimal()
-
-graphique_individus
-
+# La part de filles est portée par l'axe 3, donc mal représentée sur ce plan
+graphique_variables
 
 # Contribution des variables à l'axe 1
 graphique_contribution_1 <- fviz_contrib(
@@ -84,12 +58,11 @@ graphique_contribution_1 <- fviz_contrib(
   top = 7
 ) +
   labs(
-    title = "Contribution des variables à l'axe 1"
+    title = "Contribution des variables à l'axe 1 : niveau scolaire ↔ local et boursier"
   ) +
   theme_minimal()
 
-print(graphique_contribution_1)
-
+graphique_contribution_1
 
 # Contribution des variables à l'axe 2
 graphique_contribution_2 <- fviz_contrib(
@@ -99,10 +72,9 @@ graphique_contribution_2 <- fviz_contrib(
   top = 7
 ) +
   labs(
-    title = "Contribution des variables à l'axe 2"
+    title = "Contribution des variables à l'axe 2 : accessibilité"
   ) +
   theme_minimal()
 
-print(graphique_contribution_2)
-
+graphique_contribution_2
 
