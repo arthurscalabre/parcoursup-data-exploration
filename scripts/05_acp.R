@@ -1,4 +1,3 @@
-
 # Analyse en composantes principales (ACP)
 
 library(tidyverse)
@@ -33,6 +32,7 @@ round(acp$eig,1)
 round(acp$var$coord, 2)
 # Axe 1 (32,6 %) : niveau scolaire ↔ local et boursier
 # Axe 2 (17,1 %) : accessibilité de la formation
+# Axe 3 (14,6 %) : part de filles
 
 # Cercle des corrélations
 graphique_variables <- fviz_pca_var(
@@ -47,6 +47,7 @@ graphique_variables <- fviz_pca_var(
     y = "Axe 2 (17,1 %) : accessibilité de la formation"
   ) +
   theme_minimal()
+
 # La part de filles est portée par l'axe 3, donc mal représentée sur ce plan
 graphique_variables
 
